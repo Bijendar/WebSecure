@@ -1,0 +1,327 @@
+:root {
+    --bg-main: #0B0F19;
+    --bg-panel: rgba(22, 28, 45, 0.45);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --neon-cyan: #06B6D4;
+    --neon-purple: #8B5CF6;
+    --neon-coral: #F43F5E;
+    
+    --crit-color: #EF4444;
+    --high-color: #F97316;
+    --med-color: #EAB308;
+    --low-color: #3B82F6;
+    --info-color: #10B981;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+}
+
+/* Glowing Backdrops */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+}
+#orb-1 {
+    width: 450px;
+    height: 450px;
+    top: -100px;
+    left: -100px;
+    background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+}
+#orb-2 {
+    width: 500px;
+    height: 500px;
+    bottom: -100px;
+    right: -100px;
+    background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%);
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Nav Pill customization */
+.nav-pills .nav-link {
+    color: var(--text-muted);
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+.nav-pills .nav-link:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.nav-pills .nav-link.active {
+    background-color: rgba(6, 182, 212, 0.15);
+    color: var(--neon-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+/* Navbar Logo Box */
+.logo-box {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+.logo-text {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(to right, #ffffff, var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.logo-subtext {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-top: -2px;
+}
+
+/* Metric Cards */
+.metric-card {
+    padding: 30px 20px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.metric-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+.metric-icon {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+.color-cyan { color: var(--neon-cyan); }
+.color-coral { color: var(--neon-coral); }
+.color-purple { color: var(--neon-purple); }
+
+.metric-title {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+.metric-value {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Sections */
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.section-sub-title {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+/* Buttons */
+.btn-cyan {
+    background-color: var(--neon-cyan);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+.btn-cyan:hover, .btn-cyan:focus {
+    background-color: #22d3ee;
+    color: #000;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+.btn-outline-cyan {
+    border: 1px solid var(--border-color);
+    background-color: rgba(22, 28, 45, 0.25);
+    color: var(--text-primary);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+.btn-outline-cyan:hover:not(:disabled) {
+    border-color: var(--neon-cyan);
+    background-color: rgba(6, 182, 212, 0.08);
+    color: var(--text-primary);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+}
+
+/* Form switch */
+.custom-switch .form-check-input {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-color);
+}
+.custom-switch .form-check-input:checked {
+    background-color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+}
+
+/* Table styles */
+.custom-table {
+    border-color: var(--border-color) !important;
+}
+.custom-table th {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 15px;
+}
+.custom-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+.custom-table tr {
+    background-color: transparent;
+}
+.custom-table.table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Console Log Logger */
+.console-log-box {
+    background-color: #050811;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    padding: 20px;
+    height: 350px;
+    overflow-y: auto;
+    color: #38BDF8;
+}
+.console-line {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+.console-time {
+    color: #64748B;
+    margin-right: 10px;
+}
+.console-success { color: #34D399; }
+.console-error { color: #F87171; }
+.console-warning { color: #FBBF24; }
+
+/* Status Badges */
+.badge-status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: inline-block;
+}
+.badge-status.bg-completed {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.badge-status.bg-running {
+    background-color: rgba(139, 92, 246, 0.15) !important;
+    color: #A78BFA;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.badge-status.bg-pending {
+    background-color: rgba(234, 179, 8, 0.15) !important;
+    color: #FBBF24;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+}
+.badge-status.bg-failed {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Severity Badges */
+.badge-sev {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+.bg-critical { background-color: var(--crit-color); color: #fff; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+.bg-high { background-color: var(--high-color); color: #fff; }
+.bg-medium { background-color: var(--med-color); color: #000; }
+.bg-low { background-color: var(--low-color); color: #fff; }
+.bg-info { background-color: var(--info-color); color: #fff; }
+
+/* Vulnerability explorer expansion styling */
+.vuln-detail-row {
+    background-color: rgba(5, 8, 17, 0.3) !important;
+}
+.detail-card {
+    padding: 20px;
+    border-left: 4px solid var(--neon-cyan);
+    background-color: rgba(255, 255, 255, 0.01);
+}
+.pre-box {
+    background-color: #050811;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    color: #F3F4F6;
+    margin-top: 8px;
+}
+.btn-exp {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.btn-exp.rotated {
+    transform: rotate(90deg);
+}
+
+/* Metric Small widgets */
+.metric-small {
+    border-radius: 12px;
+}
+.metric-small-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+.metric-small-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}

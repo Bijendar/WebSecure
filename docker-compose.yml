@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  scanner:
+    build: .
+    image: websecure-scanner:latest
+    container_name: websecure-scanner
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - websecure-net
+
+  target-vulnerable-app:
+    build:
+      context: ./mock_target
+      dockerfile: Dockerfile
+    image: websecure-mock-target:latest
+    container_name: websecure-mock-target
+    ports:
+      - "8080:8080"
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - websecure-net
+
+networks:
+  websecure-net:
+    driver: bridge

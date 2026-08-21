@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSecure Audit Report - Scan #{{ scan.id }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 40px;
+        }
+        .header {
+            border-bottom: 3px solid #06b6d4;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .title {
+            margin: 0;
+            color: #111827;
+            font-size: 2.2rem;
+        }
+        .subtitle {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        .bg-completed { background-color: #d1fae5; color: #065f46; }
+        .bg-failed { background-color: #fee2e2; color: #991b1b; }
+        
+        .section-title {
+            font-size: 1.4rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        .summary-val {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #111827;
+            margin: 5px 0 0 0;
+        }
+        .summary-lbl {
+            font-size: 0.85rem;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+        
+        .severity-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .bg-critical { background-color: #fee2e2; color: #991b1b; }
+        .bg-high { background-color: #ffedd5; color: #c2410c; }
+        .bg-medium { background-color: #fef9c3; color: #854d0e; }
+        .bg-low { background-color: #dbeafe; color: #1d4ed8; }
+        .bg-info { background-color: #e0f2fe; color: #0369a1; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #f9fafb;
+            color: #4b5563;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        tr:hover { background-color: #f9fafb; }
+        
+        .vuln-detail {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #fafafa;
+        }
+        .vuln-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .vuln-name {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #111827;
+            margin: 0;
+        }
+        .pre-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 8px 0;
+        }
+        .rem-text {
+            color: #4b5563;
+            margin: 5px 0 0 0;
+        }
+        .metadata-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            color: #4b5563;
+        }
+        .metadata-list li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <div>
+                <h1 class="title">WEBSECURE AUDIT REPORT</h1>
+                <div class="subtitle">Automated Web Vulnerability Scanner Assessment</div>
+            </div>
+            <span class="status-badge bg-completed">{{ scan.status }}</span>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-lbl">Risk Rating</div>
+                <div class="summary-val" style="color: #06b6d4;">{{ analytics.risk_score | round(1) }} / 10.0</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-lbl">Vulnerabilities</div>
+                <div class="summary-val" style="color: #f43f5e;">{{ analytics.total_vulns }}</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-lbl">URLs Crawled</div>
+                <div class="summary-val">{{ crawled_urls | length }}</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Assessment Metadata</h2>
+        <ul class="metadata-list">
+            <li><strong>Target Application URL:</strong> <span style="font-family: monospace;">{{ scan.target_url }}</span></li>
+            <li><strong>Scan Initiation Time:</strong> {{ scan.start_time.strftime('%Y-%m-%d %H:%M:%S') }} UTC</li>
+            <li><strong>Scan Completion Time:</strong> {{ scan.end_time.strftime('%Y-%m-%d %H:%M:%S') if scan.end_time else 'N/A' }} UTC</li>
+            <li><strong>Severity Stats:</strong> 
+                <span class="severity-badge bg-critical">Critical: {{ analytics.critical }}</span>
+                <span class="severity-badge bg-high">High: {{ analytics.high }}</span>
+                <span class="severity-badge bg-medium">Medium: {{ analytics.medium }}</span>
+                <span class="severity-badge bg-low">Low: {{ analytics.low }}</span>
+            </li>
+        </ul>
+
+        <h2 class="section-title">Threat Summary Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Vulnerability Class</th>
+                    <th>Affected URL</th>
+                    <th>Input parameter</th>
+                    <th>Severity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if vulnerabilities %}
+                    {% for v in vulnerabilities %}
+                        <tr>
+                            <td style="font-weight: bold;">{{ v.vuln_type }}</td>
+                            <td style="font-family: monospace; font-size: 0.85rem;">{{ v.url }}</td>
+                            <td style="font-family: monospace; font-size: 0.85rem;">{{ v.parameter if v.parameter else 'N/A' }}</td>
+                            <td>
+                                {% set badge_class = 'bg-info' %}
+                                {% if v.severity == 'Critical' %}{% set badge_class = 'bg-critical' %}
+                                {% elif v.severity == 'High' %}{% set badge_class = 'bg-high' %}
+                                {% elif v.severity == 'Medium' %}{% set badge_class = 'bg-medium' %}
+                                {% elif v.severity == 'Low' %}{% set badge_class = 'bg-low' %}{% endif %}
+                                <span class="severity-badge {{ badge_class }}">{{ v.severity }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #6b7280; padding: 30px;">No vulnerabilities discovered during this scan session.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <h2 class="section-title">Technical Findings & Remediations</h2>
+        {% for v in vulnerabilities %}
+            <div class="vuln-detail">
+                <div class="vuln-header">
+                    <h3 class="vuln-name">{{ v.vuln_type }}</h3>
+                    {% set badge_class = 'bg-info' %}
+                    {% if v.severity == 'Critical' %}{% set badge_class = 'bg-critical' %}
+                    {% elif v.severity == 'High' %}{% set badge_class = 'bg-high' %}
+                    {% elif v.severity == 'Medium' %}{% set badge_class = 'bg-medium' %}
+                    {% elif v.severity == 'Low' %}{% set badge_class = 'bg-low' %}{% endif %}
+                    <span class="severity-badge {{ badge_class }}">{{ v.severity }}</span>
+                </div>
+                <div style="margin-bottom: 10px; font-size: 0.9rem;">
+                    <strong>Location:</strong> <span style="font-family: monospace;">{{ v.url }}</span>
+                    {% if v.parameter %}
+                        | <strong>Parameter:</strong> <span style="font-family: monospace;">{{ v.parameter }}</span>
+                    {% endif %}
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong>Vulnerability Evidence:</strong>
+                    <pre class="pre-box">{{ v.evidence }}</pre>
+                </div>
+                
+                <div>
+                    <strong>Remediation Recommendations:</strong>
+                    <p class="rem-text">{{ v.remediation }}</p>
+                </div>
+            </div>
+        {% endfor %}
+
+        <h2 class="section-title">Crawled URL Inventory ({{ crawled_urls | length }} Links)</h2>
+        <div style="max-height: 250px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 8px;">
+            <table style="margin: 0;">
+                <thead>
+                    <tr>
+                        <th style="position: sticky; top: 0; background: #f9fafb;">URL</th>
+                        <th style="position: sticky; top: 0; background: #f9fafb; width: 10%;">Depth</th>
+                        <th style="position: sticky; top: 0; background: #f9fafb; width: 15%;">Forms Found</th>
+                        <th style="position: sticky; top: 0; background: #f9fafb; width: 15%;">HTTP Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in crawled_urls %}
+                        <tr>
+                            <td style="font-family: monospace; font-size: 0.85rem;">{{ c.url }}</td>
+                            <td>{{ c.depth }}</td>
+                            <td>{{ c.forms_count }}</td>
+                            <td><span style="font-weight: bold; color: {% if c.status_code == 200 %}#059669{% else %}#dc2626{% endif %};">{{ c.status_code }}</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>
